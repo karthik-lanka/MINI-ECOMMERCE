@@ -108,9 +108,7 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`\n🚀 Server running on port ${PORT}`);
-      console.log(`📡 API Base: http://localhost:${PORT}/api`);
-      console.log(`❤️  Health: http://localhost:${PORT}/api/health\n`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error("Failed to start server:", error.message);

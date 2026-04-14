@@ -9,8 +9,6 @@
  */
 
 const mongoose = require("mongoose");
-const fs = require("fs");
-const path = require("path");
 const Product = require("./models/Product");
 const dotenv = require("dotenv");
 
@@ -494,29 +492,11 @@ const demoProducts = [
 
 async function seedProducts() {
   try {
-    // Read MongoDB URI from the text file in project root
-    const uriFilePath = path.join(__dirname, "..", "mongodb-atlas.txt");
-    const fileContent = fs.readFileSync(uriFilePath, "utf-8");
-    const lines = fileContent.split("\n").map((line) => line.trim());
-
-    let mongoURI = "";
-    for (const line of lines) {
-      if (line.startsWith("mongodb+srv://")) {
-        mongoURI = line;
-        break;
-      }
-      if (line.startsWith("mongodb://")) {
-        mongoURI = line;
-      }
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI environment variable is not defined");
     }
 
-    if (!mongoURI) {
-      throw new Error(
-        "No valid MongoDB connection string found in mongodb-atlas.txt"
-      );
-    }
-
-    await mongoose.connect(mongoURI, { dbName: "fashion_ecommerce" });
+    await mongoose.connect(process.env.MONGO_URI, { dbName: "fashion_ecommerce" });
     console.log("✅ Connected to MongoDB");
 
     // Check existing product count
